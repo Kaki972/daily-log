@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta name="description" content="毎日の勉強・生活・気分を記録して振り返るDaily Log">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Daily Log</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Daily Log ホーム"><span class="brand-mark">D</span><span>Daily Log<small>YOUR LIFE, IN NOTES</small></span></a>
+      <nav class="side-nav" aria-label="メインメニュー">
+        <button class="nav-item active" data-view="record"><span>＋</span> 記録する</button>
+        <button class="nav-item" data-view="review"><span>▦</span> 振り返る</button>
+        <button class="nav-item" data-view="stats"><span>▥</span> 分析</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sync-mini" id="syncMini"><i></i><span>この端末に保存</span></div>
+        <button class="nav-item" data-view="settings"><span>⚙</span> 設定</button>
+        <div class="sidebar-foot">Daily Log <span>v1.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">D</span> Daily Log</div>
+        <div class="top-date" id="topDate"></div>
+        <div class="top-actions">
+          <span class="save-status" id="saveStatus">保存済み</span>
+          <button class="icon-btn" id="themeToggle" aria-label="テーマ切替" title="テーマ切替">◐</button>
+          <button class="avatar" id="accountButton" title="アカウント">人</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-record">
+        <div class="page-heading">
+          <div><p class="eyebrow" id="recordEyebrow">TODAY'S LOG</p><h1>今日を記録する</h1><p class="subheading">小さな記録を積み重ねて、毎日を見える化。</p></div>
+          <div class="date-control"><button class="icon-btn" id="prevDay">‹</button><input type="date" id="recordDate"><button class="icon-btn" id="nextDay">›</button><button class="text-btn" id="todayBtn">今日</button></div>
+        </div>
+        <div class="dashboard-grid">
+          <div class="main-column">
+            <article class="panel">
+              <div class="panel-head"><div><h2>タイムライン</h2><p>何時から何時まで、何をしたか</p></div><button class="primary-btn small" id="addActivity">＋ 行動を追加</button></div>
+              <div class="timeline" id="timeline"></div>
+              <div class="timeline-empty hidden" id="timelineEmpty">まだ予定がありません。行動を追加してみましょう。</div>
+            </article>
+            <article class="panel">
+              <div class="panel-head"><div><h2>今日の振り返り</h2><p>一日の出来事や気づきを残す</p></div></div>
+              <div class="field-grid">
+                <label class="field"><span>今日の出来事</span><textarea id="events" rows="3" placeholder="印象に残ったこと、できごとなど"></textarea></label>
+                <label class="field"><span>自由日記</span><textarea id="diary" rows="4" placeholder="思ったことを自由に書いてみましょう"></textarea></label>
+                <label class="field"><span>今日の目標</span><textarea id="goal" rows="2" placeholder="今日やりたいこと"></textarea></label>
+                <label class="field"><span>反省・明日へのメモ</span><textarea id="reflection" rows="2" placeholder="よかったこと、次に改善したいこと"></textarea></label>
+              </div>
+            </article>
+          </div>
+          <div class="right-column">
+            <article class="panel">
+              <div class="panel-head"><div><h2>コンディション</h2><p>今日の自分をチェック</p></div></div>
+              <div class="field">
+                <span>気分</span>
+                <div class="mood-picker" id="moodPicker">
+                  <button data-mood="1" title="とても悪い">😞</button><button data-mood="2" title="いまひとつ">😕</button><button data-mood="3" title="普通">😐</button><button data-mood="4" title="良い">🙂</button><button data-mood="5" title="とても良い">😄</button>
+                </div>
+              </div>
+              <label class="field"><span>体調</span><select id="condition"><option value="">選択してください</option><option>とても良い</option><option>良い</option><option>普通</option><option>少し不調</option><option>不調</option></select></label>
+              <div class="field-grid two">
+                <label class="field"><span>睡眠時間（時間）</span><input id="sleep" type="number" min="0" max="24" step=".25" placeholder="7.5"></label>
+                <label class="field"><span>勉強時間（分）</span><input id="study" type="number" min="0" step="5" placeholder="120"></label>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel-head"><div><h2>生活習慣</h2><p>食事・運動の記録</p></div></div>
+              <label class="field"><span>食事</span><textarea id="food" rows="3" placeholder="朝・昼・夜、間食など"></textarea></label>
+              <label class="field"><span>運動</span><textarea id="exercise" rows="2" placeholder="散歩、筋トレ、ストレッチなど"></textarea></label>
+            </article>
+            <article class="panel">
+              <div class="panel-head"><div><h2>今日のサマリー</h2></div></div>
+              <div class="summary-stat"><strong id="summaryStudy">0分</strong><span>勉強時間</span></div>
+              <div class="summary-stat"><strong id="summaryActivities">0件</strong><span>記録した行動</span></div>
+              <div class="summary-stat"><strong id="summarySleep">—</strong><span>睡眠時間</span></div>
+              <button class="primary-btn full" id="saveEntry">この日の記録を保存</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-review">
+        <div class="page-heading"><div><p class="eyebrow">LOOK BACK</p><h1>記録を振り返る</h1><p class="subheading">過去の日々を探して、変化を見つけよう。</p></div></div>
+        <div class="review-layout">
+          <article class="panel calendar-panel"><div class="calendar-head"><button class="icon-btn" id="calPrev">‹</button><h2 id="calMonth"></h2><button class="icon-btn" id="calNext">›</button></div><div class="calendar-grid" id="calendar"></div><div class="calendar-legend"><i></i> 記録あり</div></article>
+          <article class="panel review-detail"><div class="panel-head"><div><h2 id="reviewTitle">日付を選択</h2><p id="reviewSubtitle">カレンダーから日付を選んでください</p></div><button class="text-btn" id="editSelected">この日を編集</button></div><div id="reviewContent" class="review-content"><div class="empty-state">日付を選ぶと、その日の記録が表示されます。</div></div></article>
+        </div>
+        <article class="panel search-panel"><div class="panel-head"><div><h2>過去の記録を検索</h2><p>日記・出来事・目標などから検索</p></div></div><div class="search-row"><input id="searchInput" placeholder="キーワードを入力"><button class="primary-btn" id="searchButton">検索</button></div><div id="searchResults"></div></article>
+      </section>
+
+      <section class="view" id="view-stats">
+        <div class="page-heading"><div><p class="eyebrow">YOUR PROGRESS</p><h1>記録を分析する</h1><p class="subheading">日々の積み重ねを数字で確認。</p></div><select id="statsRange" class="range-select"><option value="7">過去7日間</option><option value="30" selected>過去30日間</option><option value="90">過去90日間</option></select></div>
+        <div class="stats-cards" id="statsCards"></div>
+        <div class="stats-grid"><article class="panel"><div class="panel-head"><div><h2>日別の勉強時間</h2><p>分単位</p></div></div><div class="chart" id="studyChart"></div></article><article class="panel"><div class="panel-head"><div><h2>睡眠時間の推移</h2><p>時間単位</p></div></div><div class="chart" id="sleepChart"></div></article></div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="page-heading"><div><p class="eyebrow">PREFERENCES</p><h1>設定</h1><p class="subheading">同期やデータの管理。</p></div></div>
+        <div class="settings-grid">
+          <article class="panel"><h2>クラウド同期</h2><p class="muted">Supabaseに接続すると、同じアカウントでスマホ・PC間の記録を同期できます。</p>
+            <div class="connection-state" id="connectionState"><i></i><span>未設定 — この端末内に保存中</span></div>
+            <label class="field"><span>Supabase Project URL</span><input id="supabaseUrl" placeholder="https://xxxx.supabase.co"></label>
+            <label class="field"><span>Supabase anon / publishable key</span><input id="supabaseKey" placeholder="公開用キー（秘密鍵は入力しない）"></label>
+            <div class="button-row"><button class="primary-btn" id="connectCloud">接続・ログイン</button><button class="secondary-btn" id="disconnectCloud">接続解除</button></div>
+            <div id="authPanel" class="auth-panel hidden"><label class="field"><span>メールアドレス</span><input id="authEmail" type="email" placeholder="you@example.com"></label><label class="field"><span>パスワード</span><input id="authPassword" type="password" placeholder="パスワード"></label><div class="button-row"><button class="primary-btn" id="signIn">ログイン</button><button class="secondary-btn" id="signUp">新規登録</button><button class="text-btn" id="signOut">ログアウト</button></div><p class="muted" id="authMessage">アカウントを作成するかログインしてください。</p></div>
+            <p class="hint">接続にはSupabaseプロジェクトと、同梱のschema.sqlの適用が必要です。anonキーはブラウザで使う公開用キーです。service_roleキーは絶対に入力しないでください。</p>
+          </article>
+          <article class="panel"><h2>データ管理</h2><p class="muted">記録をJSONファイルとして保存・復元できます。</p><div class="button-stack"><button class="secondary-btn full" id="exportData">↓ データをバックアップ</button><label class="secondary-btn full file-label">↑ バックアップから復元<input type="file" id="importData" accept="application/json"></label></div><div class="danger-zone"><h3>この端末のデータを消去</h3><p>端末内に保存されている記録をすべて削除します。クラウド上のデータは削除されません。</p><button class="danger-btn" id="clearData">端末データを削除</button></div></article>
+          <article class="panel"><h2>表示設定</h2><label class="field"><span>テーマ</span><select id="themeSelect"><option value="system">システム設定に合わせる</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label><p class="hint">このアプリはオフラインでも記録できます。クラウド同期はオンライン時に実行されます。</p></article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="mobile-nav"><button class="active" data-view="record"><b>＋</b><span>記録</span></button><button data-view="review"><b>▦</b><span>振り返り</span></button><button data-view="stats"><b>▥</b><span>分析</span></button><button data-view="settings"><b>⚙</b><span>設定</span></button></nav>
+
+  <dialog id="activityDialog" class="modal"><form method="dialog" id="activityForm"><div class="modal-head"><h2 id="activityDialogTitle">行動を追加</h2><button class="icon-btn" value="cancel" aria-label="閉じる">×</button></div><input type="hidden" id="activityId"><div class="field-grid two"><label class="field"><span>開始</span><input id="activityStart" type="time" required></label><label class="field"><span>終了</span><input id="activityEnd" type="time" required></label></div><label class="field"><span>内容</span><input id="activityTitle" required placeholder="例：英語の勉強"></label><label class="field"><span>カテゴリー</span><select id="activityCategory"><option>勉強</option><option>仕事</option><option>生活</option><option>食事</option><option>運動</option><option>休憩</option><option>移動</option><option>趣味</option><option>その他</option></select></label><label class="field"><span>メモ（任意）</span><textarea id="activityNote" rows="2" placeholder="内容や気づき"></textarea></label><div class="modal-actions"><button type="button" class="danger-btn hidden" id="deleteActivity">削除</button><span></span><button class="secondary-btn" value="cancel">キャンセル</button><button class="primary-btn" id="activitySubmit" value="save">保存</button></div></form></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
