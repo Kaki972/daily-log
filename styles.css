@@ -43,3 +43,8 @@
 @media(max-width:760px){.timeline-toolbar{justify-content:flex-start}.timeline-toolbar .secondary-btn{padding:8px 9px;font-size:11px}}
 
 @media(max-width:760px){#reviewContent .day-timeline{min-width:560px}#reviewContent .day-event{padding:8px 11px}#reviewContent .day-event strong{font-size:14px}#reviewContent .day-event-category{font-size:10px}}
+
+.pie-chart{display:grid;place-items:center}.pie-center{position:relative;z-index:1;width:50%;height:50%;border-radius:50%;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.pie-center strong{font-size:17px;line-height:1.1;color:var(--text);font-variant-numeric:tabular-nums}.pie-center small{font-size:9px;color:var(--muted)}
+
+.category-charts>article:nth-child(3){grid-column:1/-1}
+@media(max-width:760px){.category-charts>article:nth-child(3){grid-column:auto}}

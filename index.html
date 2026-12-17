@@ -103,8 +103,9 @@
         <div class="page-heading"><div><p class="eyebrow">YOUR PROGRESS</p><h1>記録を分析する</h1><p class="subheading">日々の積み重ねを数字で確認。</p></div><select id="statsRange" class="range-select"><option value="7">過去7日間</option><option value="30" selected>過去30日間</option><option value="90">過去90日間</option></select></div>
         <div class="stats-cards" id="statsCards"></div>
         <div class="stats-grid category-charts">
-          <article class="panel"><div class="panel-head"><div><h2>カテゴリー別の時間割合</h2><p>選択期間内の合計時間</p></div></div><div class="category-pie-layout"><div class="pie-chart" id="categoryPie" role="img" aria-label="カテゴリー別の時間割合"></div><div class="pie-legend" id="categoryLegend"></div></div></article>
-          <article class="panel"><div class="panel-head"><div><h2>カテゴリー別・日ごとの時間</h2><p>日付順の積み上げ棒グラフ（時間）</p></div></div><div class="timeline-chart-wrap" id="categoryTimeline"></div></article>
+          <article class="panel"><div class="panel-head"><div><h2>生活時間の配分（24時間以内）</h2><p>同時進行の時間は重複せず、同時の活動間で分けて集計</p></div></div><div class="category-pie-layout"><div class="pie-chart" id="categoryPie" role="img" aria-label="重複を除いた生活時間の配分"></div><div class="pie-legend" id="categoryLegend"></div></div></article>
+          <article class="panel"><div class="panel-head"><div><h2>活動別の合計時間</h2><p>同時に行った活動もそれぞれ加算（24時間超も可）</p></div></div><div class="category-pie-layout"><div class="pie-chart" id="activityPie" role="img" aria-label="活動別の合計時間"></div><div class="pie-legend" id="activityLegend"></div></div></article>
+          <article class="panel"><div class="panel-head"><div><h2>カテゴリー別・日ごとの時間</h2><p>日付順の積み上げ棒グラフ（活動時間・時間）</p></div></div><div class="timeline-chart-wrap" id="categoryTimeline"></div></article>
         </div>
         <div class="stats-grid"><article class="panel"><div class="panel-head"><div><h2>日別の勉強時間</h2><p>分単位</p></div></div><div class="chart" id="studyChart"></div></article><article class="panel"><div class="panel-head"><div><h2>睡眠時間の推移</h2><p>時間単位</p></div></div><div class="chart" id="sleepChart"></div></article></div>
       </section>
