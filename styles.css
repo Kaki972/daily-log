@@ -74,3 +74,8 @@
 /* Compact overview labels: distribute close start times into separate columns. */
 #reviewContent .compact-event strong{left:calc(8px + var(--label-col, 0) * 126px);top:-5px;max-width:118px;z-index:2;pointer-events:none}
 @media(max-width:760px){#reviewContent .compact-event strong{left:calc(6px + var(--label-col, 0) * 94px);max-width:88px;font-size:9px}}
+
+/* Compact overview: keep each label attached to its own timeline lane. */
+#reviewContent .compact-event strong{left:9px;top:var(--label-top, -5px);max-width:min(180px, calc(100% - 14px));z-index:3;background:color-mix(in srgb,var(--panel) 94%,transparent);padding:1px 4px;border-radius:4px;box-shadow:0 0 0 1px color-mix(in srgb,var(--border) 65%,transparent);}
+#reviewContent .compact-event{overflow:visible;}
+@media(max-width:760px){#reviewContent .compact-event strong{left:8px;max-width:min(128px, calc(100% - 12px));font-size:9px;}}
