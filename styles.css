@@ -70,3 +70,7 @@
 #reviewContent .compact-event:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;min-height:3px;border-radius:3px;background:var(--event-color)}
 #reviewContent .compact-event strong{position:absolute;left:9px;top:-5px;display:block;width:max-content;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;line-height:13px;font-weight:650;color:var(--text);background:color-mix(in srgb,var(--panel) 88%,transparent);padding:0 3px;border-radius:3px}
 @media(max-width:760px){#reviewContent .compact-timeline{min-width:360px}#reviewContent .compact-timeline .day-axis{width:48px}#reviewContent .compact-timeline .day-events{left:52px}#reviewContent .compact-event strong{font-size:9px;max-width:120px}}
+
+/* Compact overview labels: distribute close start times into separate columns. */
+#reviewContent .compact-event strong{left:calc(8px + var(--label-col, 0) * 126px);top:-5px;max-width:118px;z-index:2;pointer-events:none}
+@media(max-width:760px){#reviewContent .compact-event strong{left:calc(6px + var(--label-col, 0) * 94px);max-width:88px;font-size:9px}}
