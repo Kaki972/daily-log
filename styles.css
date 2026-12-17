@@ -79,3 +79,11 @@
 #reviewContent .compact-event strong{left:9px;top:var(--label-top, -5px);max-width:min(180px, calc(100% - 14px));z-index:3;background:color-mix(in srgb,var(--panel) 94%,transparent);padding:1px 4px;border-radius:4px;box-shadow:0 0 0 1px color-mix(in srgb,var(--border) 65%,transparent);}
 #reviewContent .compact-event{overflow:visible;}
 @media(max-width:760px){#reviewContent .compact-event strong{left:8px;max-width:min(128px, calc(100% - 12px));font-size:9px;}}
+
+/* Compact timeline labels: reserve readable label columns beside the time track. */
+#reviewContent .compact-timeline{min-width:560px!important}
+#reviewContent .compact-event{overflow:visible!important;background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
+#reviewContent .compact-event:before{left:0;width:6px;background:var(--event-color);border-radius:4px}
+#reviewContent .compact-event strong{position:absolute;left:var(--label-x,18px)!important;top:var(--label-top,0px)!important;width:132px;max-width:132px!important;min-width:0;overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere;display:block;min-height:14px;padding:0 3px 0 13px;border-radius:4px;background:color-mix(in srgb,var(--panel) 96%,transparent);color:var(--text)!important;font-size:10px;line-height:14px;z-index:4;box-shadow:none}
+#reviewContent .compact-event strong:before{content:"";position:absolute;left:3px;top:4px;width:6px;height:6px;border-radius:2px;background:var(--event-color)}
+@media(max-width:760px){#reviewContent .compact-timeline{min-width:560px!important}#reviewContent .compact-event strong{width:132px;max-width:132px!important;font-size:10px}}
