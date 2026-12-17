@@ -20,11 +20,11 @@
 #reviewContent .day-tick span{position:absolute;left:0;top:-9px;width:55px;font-size:11px;color:var(--muted,#657184)}
 #reviewContent .day-tick i{display:block;margin-left:62px}
 #reviewContent .day-events{position:absolute;left:78px;right:8px;top:0}
-#reviewContent .day-event{position:absolute;left:0;right:0;box-sizing:border-box;overflow:hidden;display:grid;grid-template-columns:minmax(210px,1fr) minmax(180px,.85fr);align-items:center;gap:12px;padding:8px 12px;border:0;border-left:5px solid var(--event-color);border-radius:8px;background:color-mix(in srgb,var(--event-color) 13%,var(--panel));color:var(--text,#182230);text-align:left;font:inherit}
+#reviewContent .day-event{position:absolute;left:0;right:0;box-sizing:border-box;overflow:visible;display:grid;grid-template-columns:minmax(210px,1fr) minmax(180px,.85fr);align-items:center;gap:12px;padding:8px 12px;border:0;border-left:5px solid var(--event-color);border-radius:8px;background:color-mix(in srgb,var(--event-color) 13%,var(--panel));color:var(--text,#182230);text-align:left;font:inherit}
 #reviewContent .day-event-main{min-width:0;display:grid;gap:4px;align-content:center}#reviewContent .day-event-time{font-size:11px;color:var(--muted)}#reviewContent .day-event strong{font-size:14px;line-height:1.35}#reviewContent .day-event small{font-size:11px;color:var(--muted)}#reviewContent .day-event-note{min-width:0;max-height:100%;overflow:auto;border-left:1px solid color-mix(in srgb,var(--event-color) 35%,transparent);padding-left:12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text)}#reviewContent .day-event-note span{display:block;margin-bottom:3px;font-size:10px;font-weight:700;color:var(--muted)}#reviewContent .day-event.compact{padding-top:3px;padding-bottom:3px}
 
 /* Review timeline: keep short events proportional and list their labels separately */
-#reviewContent .day-event.short{padding:0;border:0;border-radius:2px;background:var(--event-color);min-height:0;}
+#reviewContent .day-event.short{padding:6px 9px;border:0;border-left:5px solid var(--event-color);border-radius:8px;background:color-mix(in srgb,var(--event-color) 13%,var(--panel));min-height:64px;}
 #reviewContent .short-activity-list{margin-top:16px;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);}
 #reviewContent .short-activity-list h4{margin:0 0 9px;font-size:12px;color:var(--muted);}
 #reviewContent .short-activity-item{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);}
