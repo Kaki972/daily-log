@@ -48,3 +48,25 @@
 
 .category-charts>article:nth-child(3){grid-column:1/-1}
 @media(max-width:760px){.category-charts>article:nth-child(3){grid-column:auto}}
+
+/* Two review timelines: compact overview + information-rich detail */
+#reviewContent .compact-timeline{min-width:420px}
+#reviewContent .compact-event{padding:3px 7px;border:0;border-left:4px solid var(--event-color);border-radius:5px;background:var(--event-color);color:#fff;box-shadow:none;align-items:center}
+#reviewContent .compact-event strong{font-size:11px;line-height:1.15;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#reviewContent .detail-event{align-items:flex-start;padding:9px 13px}
+#reviewContent .detail-event .day-event-main{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;gap:4px 10px}
+#reviewContent .detail-event .day-event-note{display:block;grid-column:1/-1;min-width:0;font-size:11px;line-height:1.35;color:var(--muted);overflow:hidden;overflow-wrap:anywhere}
+#reviewContent .detail-event .day-event-category{max-width:100%}
+@media(max-width:760px){#reviewContent .compact-timeline{min-width:420px}#reviewContent .compact-event{padding:2px 5px}#reviewContent .compact-event strong{font-size:10px}#reviewContent .detail-event{padding:7px 9px}}
+
+/* Compact overview: fixed 24-hour bird's-eye view, labels outside tiny bars */
+#reviewContent .compact-scroll{max-height:none;overflow-x:auto;overflow-y:hidden;background:var(--panel)}
+#reviewContent .compact-timeline{min-width:420px;margin:5px 0;height:480px!important}
+#reviewContent .compact-timeline .day-axis{width:54px}
+#reviewContent .compact-timeline .day-tick span{font-size:9px;width:38px;top:-7px}
+#reviewContent .compact-timeline .day-tick i{margin-left:44px}
+#reviewContent .compact-timeline .day-events{left:58px;right:8px}
+#reviewContent .compact-event{padding:0;border:0;border-radius:0;background:transparent;overflow:visible;box-shadow:none;display:block;min-height:0}
+#reviewContent .compact-event:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;min-height:3px;border-radius:3px;background:var(--event-color)}
+#reviewContent .compact-event strong{position:absolute;left:9px;top:-5px;display:block;width:max-content;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;line-height:13px;font-weight:650;color:var(--text);background:color-mix(in srgb,var(--panel) 88%,transparent);padding:0 3px;border-radius:3px}
+@media(max-width:760px){#reviewContent .compact-timeline{min-width:360px}#reviewContent .compact-timeline .day-axis{width:48px}#reviewContent .compact-timeline .day-events{left:52px}#reviewContent .compact-event strong{font-size:9px;max-width:120px}}
