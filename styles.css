@@ -87,3 +87,5 @@
 #reviewContent .compact-event strong{position:absolute;left:var(--label-x,18px)!important;top:var(--label-top,0px)!important;width:132px;max-width:132px!important;min-width:0;overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere;display:block;min-height:14px;padding:0 3px 0 13px;border-radius:4px;background:color-mix(in srgb,var(--panel) 96%,transparent);color:var(--text)!important;font-size:10px;line-height:14px;z-index:4;box-shadow:none}
 #reviewContent .compact-event strong:before{content:"";position:absolute;left:3px;top:4px;width:6px;height:6px;border-radius:2px;background:var(--event-color)}
 @media(max-width:760px){#reviewContent .compact-timeline{min-width:560px!important}#reviewContent .compact-event strong{width:132px;max-width:132px!important;font-size:10px}}
+
+.sleep-checks{border-top:1px solid var(--line);padding-top:13px;margin-top:3px}.field-caption{font-size:11px;font-weight:700;color:var(--muted);margin:0 0 12px}.sleep-checks .field{margin-bottom:12px}

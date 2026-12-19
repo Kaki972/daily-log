@@ -73,6 +73,12 @@
                 <label class="field"><span>睡眠時間（時間）</span><input id="sleep" type="number" min="0" max="24" step=".25" placeholder="7.5"></label>
                 <label class="field"><span>勉強時間（分）</span><input id="study" type="number" min="0" step="5" placeholder="120"></label>
               </div>
+              <div class="sleep-checks">
+                <p class="field-caption">睡眠のコンディション</p>
+                <label class="field"><span>朝の目覚め</span><select id="wakeFeeling"><option value="">選択してください</option><option value="1">1 — とても悪い</option><option value="2">2 — 少し悪い</option><option value="3">3 — 普通</option><option value="4">4 — 良い</option><option value="5">5 — とても良い</option></select></label>
+                <label class="field"><span>昼間の眠気</span><select id="daySleepiness"><option value="">選択してください</option><option value="1">1 — ほとんどない</option><option value="2">2 — 少しある</option><option value="3">3 — それなりにある</option><option value="4">4 — 強い</option><option value="5">5 — とても強い</option></select></label>
+                <label class="field"><span>昼寝後の回復感</span><select id="napRecovery"><option value="">昼寝していない／未記録</option><option value="1">1 — 回復しなかった</option><option value="2">2 — あまり回復しなかった</option><option value="3">3 — 少し回復した</option><option value="4">4 — かなり回復した</option><option value="5">5 — とてもスッキリ</option></select></label>
+              </div>
             </article>
             <article class="panel">
               <div class="panel-head"><div><h2>生活習慣</h2><p>食事・運動の記録</p></div></div>
@@ -107,7 +113,7 @@
           <article class="panel"><div class="panel-head"><div><h2>活動別の合計時間</h2><p>同時に行った活動もそれぞれ加算（24時間超も可）</p></div></div><div class="category-pie-layout"><div class="pie-chart" id="activityPie" role="img" aria-label="活動別の合計時間"></div><div class="pie-legend" id="activityLegend"></div></div></article>
           <article class="panel"><div class="panel-head"><div><h2>カテゴリー別・日ごとの時間</h2><p>日付順の積み上げ棒グラフ（活動時間・時間）</p></div></div><div class="timeline-chart-wrap" id="categoryTimeline"></div></article>
         </div>
-        <div class="stats-grid"><article class="panel"><div class="panel-head"><div><h2>日別の勉強時間</h2><p>分単位</p></div></div><div class="chart" id="studyChart"></div></article><article class="panel"><div class="panel-head"><div><h2>睡眠時間の推移</h2><p>時間単位</p></div></div><div class="chart" id="sleepChart"></div></article></div>
+        <div class="stats-grid"><article class="panel"><div class="panel-head"><div><h2>日別の勉強時間</h2><p>時間単位</p></div></div><div class="chart" id="studyChart"></div></article><article class="panel"><div class="panel-head"><div><h2>睡眠時間の推移</h2><p>時間単位</p></div></div><div class="chart" id="sleepChart"></div></article></div>
       </section>
 
       <section class="view" id="view-settings">
